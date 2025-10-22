@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Giao diện bố cục 2 cột & Grid nhỏ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        /* Thông số màu sắc dễ tái dùng */
+        --bg-dark: #1f3550; /* màu nền các box (xám xanh) */
+        --gap: 14px; /* khoảng cách giữa các khối */
+        --box-height-big: 140px; /* chiều cao khối Big */
+        --box-height-small: 64px; /* chiều cao khối Small */
+        --text-color: #e7f0fb;
+        --container-max: 1100px; /* giới hạn chiều rộng tối đa để dễ bảo trì */
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        background: #fff;
+      }
+      body {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 40px;
+      }
+
+      /* Cấu trúc tổng thể */
+      .layout {
+        width: min(100%, var(--container-max));
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2 cột: left (Big) và right (Small grid) */
+        gap: var(--gap);
+        align-items: start;
+      }
+
+      /* Khối Big ở cột trái */
+      .block--big {
+        background: var(--bg-dark);
+        color: var(--text-color);
+        height: var(--box-height-big);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        font-size: 22px;
+        border-radius: 4px;
+      }
+
+      /* Khung lưới cho các khối nhỏ ở cột phải */
+      .right-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 cột nhỏ */
+        gap: var(--gap);
+        align-content: start;
+      }
+
+      .block--small {
+        background: var(--bg-dark);
+        color: var(--text-color);
+        height: var(--box-height-small);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        font-size: 16px;
+        border-radius: 4px;
+      }
+
+      /* Responsive: nhỏ lại cho màn hình thêm hẹp */
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr; /* mỗi phần chiếm toàn bộ chiều rộng */
+        }
+        .right-grid {
+          grid-template-columns: repeat(2, 1fr); /* vẫn 2 cột nhỏ nếu đủ chỗ */
+        }
+      }
+
+      @media (max-width: 520px) {
+        .right-grid {
+          grid-template-columns: 1fr; /* 1 cột nhỏ trên điện thoại */
+        }
+        .block--big {
+          height: 120px;
+          font-size: 20px;
+        }
+        .block--small {
+          height: 56px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="layout" aria-label="Bố cục hai cột với các khối lớn và nhỏ">
+      <!-- Cột trái: Big -->
+      <section class="block--big" aria-label="Khối Big">Big</section>
+
+      <!-- Cột phải: lưới nhỏ 2 cột -->
+      <section class="right-grid" aria-label="Danh sách các khối Small (2 cột)">
+        <div class="block--small" aria-label="Small 1">Small 1</div>
+        <div class="block--small" aria-label="Small 2">Small 2</div>
+        <div class="block--small" aria-label="Small 3">Small 3</div>
+        <div class="block--small" aria-label="Small 4">Small 4</div>
+
+        <!-- Hai hàng tiếp theo cho Big ở hàng thứ hai (điểm này có thể replicate layout) -->
+        <div
+          class="block--big"
+          style="grid-column: 1 / 2; height: var(--box-height-big)"
+          aria-label="Big row 2"
+        >
+          Big
+        </div>
+        <!-- Các khối nhỏ bổ sung ở phía dưới bên phải -->
+        <div class="block--small" aria-label="Small 5">Small 5</div>
+        <div class="block--small" aria-label="Small 6">Small 6</div>
+        <div class="block--small" aria-label="Small 7">Small 7</div>
+        <div class="block--small" aria-label="Small 8">Small 8</div>
+      </section>
+    </main>
+  </body>
+</html>
